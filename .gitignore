@@ -1,0 +1,33 @@
+# ====================================================================
+# STM32CubeIDE Git Ignore Template
+# ====================================================================
+
+# 1. Build Artifacts & Output Directories
+[Dd]ebug/
+[Rr]elease/
+*.elf
+*.bin
+*.hex
+*.map
+*.su
+*.cyclo
+*.o
+*.d
+
+# 2. Local IDE & Toolchain Configurations (Developer-specific)
+.settings/
+*.launch
+.metadata/
+
+# 3. Log & Temporary Files
+*.log
+*~
+*.swp
+
+# ====================================================================
+# DO NOT IGNORE (Ensure these vital files are ALWAYS tracked)
+# ====================================================================
+!.project
+!.cproject
+!*.ioc
+!*.ld
