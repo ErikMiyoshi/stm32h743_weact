@@ -21,7 +21,8 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "Led.hpp"
+#include "button.hpp"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -92,6 +93,8 @@ int main(void)
   MX_GPIO_Init();
   /* USER CODE BEGIN 2 */
 
+  Led onBoardLed(LED_GPIO_Port, LED_Pin);
+  Button onBoardButton(BTN_GPIO_Port, BTN_Pin);
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -101,10 +104,10 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-	if(HAL_GPIO_ReadPin(BTN_GPIO_Port, BTN_Pin) == GPIO_PIN_RESET) {
-		HAL_GPIO_WritePin(LED_GPIO_Port, LED_Pin, GPIO_PIN_SET);
+	if(onBoardButton.isPressed()) {
+		onBoardLed.ledOn();
 	} else {
-		HAL_GPIO_WritePin(LED_GPIO_Port, LED_Pin, GPIO_PIN_RESET);
+		onBoardLed.ledOff();
 	}
   }
   /* USER CODE END 3 */
