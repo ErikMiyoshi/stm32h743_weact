@@ -9,31 +9,25 @@
 Button::Button(GPIO_TypeDef* port, uint16_t pin) :
 	port(port),
 	pin(pin),
-	lastState(false),
-	currentState(false),
-	lastDebounceTime(0) {}
+	pressedFlag(false),
+	lastInterruptTime(0) {}
 
-bool Button::isPressed() {
-	bool reading = (HAL_GPIO_ReadPin(port, pin) == GPIO_PIN_SET);
+void Button::handleInterrupt() {
+	uint32_t currentTime = HAL_GetTick();
 
-	uint32_t now = HAL_GetTick();
-
-	if(reading != lastState) {
-		lastDebounceTime = now;
-	}
-
-	if(now - lastDebounceTime > 20) {
-		if(reading != currentState) {
-			currentState = reading;
-		}
-
-		if(currentState == true) {
-			lastState = reading;
-			return true;
+	if ((currentTime - lastInterruptTime) > debounceDelay) {
+		if (HAL_GPIO_ReadPin(port, pin) == GPIO_PIN_SET) {
+			pressedFlag = true;
 		}
 	}
+	lastInterruptTime = currentTime;
+}
 
-	lastState = reading;
+bool Button::wasPressed() {
+	if(pressedFlag) {
+		pressedFlag = false;
+		return true;
+	}
 	return false;
 }
 

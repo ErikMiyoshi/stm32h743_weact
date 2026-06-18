@@ -14,12 +14,13 @@ class Button {
 private:
 	GPIO_TypeDef* port;
 	uint16_t pin;
-	bool lastState;
-	bool currentState;
-	uint32_t lastDebounceTime;
+	volatile bool pressedFlag;
+	uint32_t lastInterruptTime;
+	const uint32_t debounceDelay = 20;
 public:
 	Button(GPIO_TypeDef* p, uint16_t pn);
-	bool isPressed();
+	void handleInterrupt();
+	bool wasPressed();
 };
 
 #endif /* APPLICATION_USER_DRIVERS_INC_BUTTON_HPP_ */
